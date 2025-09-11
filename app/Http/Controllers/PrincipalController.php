@@ -23,6 +23,38 @@ class PrincipalController extends Controller
     {
         return view('profile'); 
     }
+
+    // Método para a página "Sobre Nós"
+    public function sobre()
+    {
+        return view('sobre');
+    }
+
+    // Método para a pagina "Contato"
+    public function contato()
+    {
+        return view('contato');
+    }
+
+    // Método para a pagina "contato-dados"
+    public function contatodados(Request $request)
+{
+    // Receber os dados do formulário
+    $nome = $request->input('nome');
+    $email = $request->input('email');
+    $telefone = $request->input('telefone');
+
+    // Passar os dados para a view
+    return view('contato', compact('nome', 'email', 'telefone'));
+}
+
+    
+
+    
+
+
+
+
 }
     
     
